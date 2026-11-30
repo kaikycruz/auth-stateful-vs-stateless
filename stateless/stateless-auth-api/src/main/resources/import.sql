@@ -1,0 +1,2 @@
+INSERT INTO public.user (id, username, password) VALUES (1, 'user.test', '$2a$12$u1jEOTS5qZl6HWeOP95a1OvQ91CtojQ9T35hnNpLOCKCsvIMDL2tO');
+INSERT INTO public.user (id, username, password) VALUES (2, 'user.new.test', '$2a$12$u1jEOTS5qZl6HWeOP95a1OvQ91CtojQ9T35hnNpLOCKCsvIMDL2tO');
