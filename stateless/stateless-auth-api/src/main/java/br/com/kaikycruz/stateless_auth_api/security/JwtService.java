@@ -1,11 +1,11 @@
-package br.com.kaikycruz.stateless_auth_api.service;
+package br.com.kaikycruz.stateless_auth_api.security;
 
-import br.com.kaikycruz.stateless_auth_api.database.model.User;
+import br.com.kaikycruz.stateless_auth_api.exception.AuthenticationException;
+import br.com.kaikycruz.stateless_auth_api.model.User;
 import br.com.kaikycruz.stateless_auth_api.exception.ValidationException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import lombok.RequiredArgsConstructor;
-import org.apache.tomcat.websocket.AuthenticationException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -41,7 +41,7 @@ public class JwtService {
                 .compact();
     }
 
-    public void validateAccessToken(String token) throws AuthenticationException {
+    public void validateAccessToken(String token) {
         var accessToken = extractToken(token);
         try {
             Jwts

@@ -1,4 +1,4 @@
-package br.com.kaikycruz.stateless_auth_api.database.model;
+package br.com.kaikycruz.stateless_auth_api.model;
 
 import jakarta.persistence.*;
 import lombok.*;
