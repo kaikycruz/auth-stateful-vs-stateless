@@ -1,4 +1,4 @@
-package br.com.kaikycruz.stateless_auth_api.security;
+package br.com.kaikycruz.stateless_auth_api.service;
 
 import br.com.kaikycruz.stateless_auth_api.exception.AuthenticationException;
 import br.com.kaikycruz.stateless_auth_api.model.User;

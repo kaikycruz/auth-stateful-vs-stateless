@@ -1,3 +1,7 @@
+app:
+  token:
+    secret-key: ${JWT_SECRET_KEY:Y3Vyc28tYXV0ZW50aWNhY2FvLXN0YXRlbGVzcy1zdGF0ZWZ1bC1taWNyb3NzZXJ2aWNvcw==}
+
 spring:
   application:
     name: stateless-any-api

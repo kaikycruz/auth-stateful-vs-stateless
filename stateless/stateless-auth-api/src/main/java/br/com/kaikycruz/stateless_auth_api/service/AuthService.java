@@ -4,7 +4,6 @@ import br.com.kaikycruz.stateless_auth_api.dto.AuthRequest;
 import br.com.kaikycruz.stateless_auth_api.dto.TokenDTO;
 import br.com.kaikycruz.stateless_auth_api.exception.ValidationException;
 import br.com.kaikycruz.stateless_auth_api.repository.UserRepository;
-import br.com.kaikycruz.stateless_auth_api.security.JwtService;
 import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
