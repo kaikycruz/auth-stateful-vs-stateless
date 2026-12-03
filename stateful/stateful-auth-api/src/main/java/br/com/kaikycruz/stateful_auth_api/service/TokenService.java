@@ -1,6 +1,7 @@
 package br.com.kaikycruz.stateful_auth_api.service;
 
 import br.com.kaikycruz.stateful_auth_api.dto.TokenData;
+import br.com.kaikycruz.stateful_auth_api.exception.AuthenticationException;
 import br.com.kaikycruz.stateful_auth_api.exception.ValidationException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -34,13 +35,25 @@ public class TokenService {
     }
 
     public TokenData getTokenData(String token) {
-        return null;
+        var accessToken = extractToken(token);
+        var jsonString = getRedisTokenValue(accessToken);
+        try {
+            return objectMapper.readValue(jsonString, TokenData.class);
+        } catch (Exception e) {
+            throw new AuthenticationException("Error extracting authenticated user data from token" + e);
+        }
     }
 
     public void deleteRedisToken(String token) {
-
+        var accessToken = extractToken(token);
+        redisTemplate.delete(accessToken);
     }
 
+    public boolean validateAccessToken(String token) {
+        var accessToken = extractToken(token);
+        var data = getRedisTokenValue(accessToken);
+        return !isEmpty(data);
+    }
 
     private String extractToken(String token) {
         if (isEmpty(token)) {
@@ -59,5 +72,9 @@ public class TokenService {
         } catch (Exception e) {
             throw new RuntimeException("Error converting payload to JSON", e);
         }
+    }
+
+    private String getRedisTokenValue(String token) {
+        return redisTemplate.opsForValue().get(token);
     }
 }
